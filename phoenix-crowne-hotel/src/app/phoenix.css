@@ -494,7 +494,7 @@ h2, h3,
     overflow: hidden;
     background:
         linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)),
-        url(../images2/1.png) center / cover no-repeat;
+        url(/images2/1.png) center / cover no-repeat;
 }
 .hero_content {
     position: absolute;
@@ -652,7 +652,16 @@ h2, h3,
     width: 100%;
 }
 .gallery_slider { position: relative; width: 100%; }
-.gallery_viewport { width: 100%; overflow: hidden; }
+.gallery_viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.gallery_viewport::-webkit-scrollbar {
+    display: none;
+}
 
 .gallery_track {
     --cols: 1;
@@ -696,6 +705,126 @@ h2, h3,
     .gallery_nav { opacity: 0; }
     .gallery_slider:hover .gallery_nav { opacity: 1; }
 }
+
+/* ---------- Gallery lightbox ---------- */
+.gallery_lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    padding: 50px;
+    background: rgba(0, 0, 0, 0.82);
+}
+.lightbox_stage {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: calc(100vw - 100px);
+    max-height: calc(100vh - 100px);
+    line-height: 0;
+}
+.lightbox_image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(1440px, calc(100vw - 100px));
+    max-height: min(920px, calc(100vh - 100px));
+    object-fit: contain;
+}
+
+.lightbox_close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.lightbox_arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox_prev {
+    left: 12px;
+}
+
+.lightbox_next {
+    right: 12px;
+}
+
+.lightbox_counter {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 12px;
+    line-height: normal;
+}
+
+.lightbox_counter_buttons {
+    display: flex;
+    gap: 2px;
+}
+
+.lightbox_counter_buttons button {
+    width: 30px;
+    height: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .gallery_lightbox {
+        padding: 16px;
+    }
+
+    .lightbox_stage {
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 32px);
+    }
+
+    .lightbox_image {
+        max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 32px);
+    }
+
+    .lightbox_prev {
+        left: 8px;
+    }
+
+    .lightbox_next {
+        right: 8px;
+    }
+}
+
 
 /* ---------- Rooms & suites ---------- */
 @media (min-width: 650px) and (max-width: 1280px) {
