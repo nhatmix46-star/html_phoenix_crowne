@@ -1,0 +1,331 @@
+:root {
+    --font-primary: 'Be Vietnam Pro', sans-serif;
+    --font-heading: 'Red Rose', serif;
+
+    --color-white: #fff;
+    --color-dark: #333;
+    --color-text: #222;
+    --color-heading: #0A1317;
+
+    --color-accent: #e5a663;
+    /* hover menu */
+    --color-btn-header: #fbbc85;
+    --color-btn: #f8c183;
+    --color-btn-hover: #e5ad6f;
+    --color-btn-sticky: #ffbe83;
+
+    --color-bg-body: #696363;
+    --color-bg-hover: #f5f5f5;
+    --color-cream: #f6f3ed;
+    --color-green: #002f24;
+    --color-green-hover: #003d32;
+    --color-brown: #5e392e;
+    --color-divider: #B3B3B3;
+
+    --shadow-dropdown: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-header: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ----------  Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bg-body);
+    font-family: var(--font-primary);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+}
+
+// Chỉ các phần tử này dùng Red Rose
+h2,
+h3,
+.hero_title,
+.about_title,
+.about_subtitle,
+.footer_title,
+.room_counter {
+    font-family: var(--font-heading);
+}
+
+/* ----------  Thành phần dùng chung ---------- */
+
+.section {
+    background: var(--color-cream);
+    color: var(--color-text);
+    padding: 48px 0;
+
+    @media (min-width: 768px) {
+        padding: 96px 0;
+    }
+}
+
+.rooms_suites_section,
+.special_offers_section {
+    background: var(--color-green);
+    color: var(--color-white);
+}
+
+.other_facilities_section {
+    padding-top: 48px;
+}
+
+.dining_signature_section {
+    padding-bottom: 48px;
+}
+
+.container {
+    --gutter: 16px;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+
+    @media (min-width: 650px) {
+        --gutter: 48px;
+    }
+
+    @media (min-width: 1280px) {
+        --gutter: 0px;
+        max-width: 1120px;
+    }
+}
+
+/* Tiêu đề section ROOM , DINNING , OTHER , SPECIAL , MEMORABLE*/
+.section_header {
+    text-align: center;
+    margin-bottom: 32px;
+
+    h2 {
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: uppercase;
+        color: var(--color-heading);
+    }
+
+    @media (min-width: 650px) {
+        h2 {
+            font-size: 28px;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        margin-bottom: 64px;
+
+        h2 {
+            font-size: 36px;
+            line-height: 1.1;
+        }
+    }
+}
+
+.section_subtitle {
+    width: 75%;
+    margin: 12px auto 0;
+    font-size: 15px;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.divider_line {
+    width: 96px;
+    height: 1px;
+    margin: 16px auto 0;
+    background: var(--color-divider);
+
+    @media (min-width: 1280px) {
+        margin-top: 24px;
+    }
+}
+
+.rooms_suites_section,
+.special_offers_section {
+    .section_header {
+        h2 {
+            color: var(--color-white);
+        }
+    }
+
+    .divider_line {
+        background: var(--color-white);
+    }
+}
+
+.media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio, 3 / 2);
+
+    img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lines, 4);
+    line-clamp: var(--lines, 4);
+    overflow: hidden;
+}
+
+/* Nút */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.btn_book_1 {
+    flex-shrink: 0;
+    padding: 14px 22px;
+    background: var(--color-btn-header);
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    &:hover {
+        opacity: .85;
+    }
+}
+
+.btn_book_2 {
+    width: 100%;
+    height: 44px;
+    background: var(--color-btn);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    &:hover {
+        background: var(--color-btn-hover);
+    }
+}
+
+.btn_sticky_book {
+    width: 100%;
+    height: 36px;
+    background: var(--color-btn-sticky);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.btn_offer_book {
+    padding: 12px;
+    background: var(--color-white);
+    color: var(--color-heading);
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover {
+        opacity: .8;
+    }
+
+    @media (min-width: 768px) {
+        padding: 12px 32px;
+        font-size: 15px;
+    }
+}
+
+.btn_explore {
+    padding: 12px 32px;
+    background: var(--color-btn);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    &:hover {
+        background: var(--color-white);
+        color: #000;
+    }
+}
+
+/* Link (Read More / View All Photos / Special Read) */
+.link_arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-brown);
+
+    &:hover {
+        color: var(--color-green-hover);
+    }
+
+    .icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+    }
+
+    &--lg {
+        padding: 8px 24px;
+        gap: 20px;
+        font-size: 16px;
+        line-height: 1.5;
+
+        &:hover {
+            color: var(--color-brown);
+            opacity: .85;
+        }
+    }
+
+    &--light {
+        gap: 4px;
+        font-size: 14px;
+        color: var(--color-white);
+
+        &:hover {
+            color: var(--color-white);
+            opacity: .8;
+        }
+
+        @media (min-width: 768px) {
+            gap: 8px;
+            font-size: 15px;
+        }
+    }
+}
