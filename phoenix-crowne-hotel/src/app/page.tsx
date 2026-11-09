@@ -1,13 +1,13 @@
 "use client";
 import Header from "@/components/common/Header";
-import Hero from "@/components/home/Hero";
-import About from "@/components/home/About";
-import Gallery from "@/components/home/Gallery";
-import RoomsSuites from "@/components/home/RoomsSuites";
-import Dining from "@/components/home/Dining";
-import Facilities from "@/components/home/Facilities";
-import SpecialOffers from "@/components/home/SpecialOffers";
-import Experiences from "@/components/home/Experiences";
+import Hero from "@/components/home/hero/Hero";
+import About from "@/components/home/about/About";
+import Gallery from "@/components/home/gallery/Gallery";
+import RoomsSuites from "@/components/home/rooms/RoomsSuites";
+import Dining from "@/components/home/dining/Dining";
+import Facilities from "@/components/home/facilities/Facilities";
+import SpecialOffers from "@/components/home/special-offers/SpecialOffers";
+import Experiences from "@/components/home/experiences/Experiences";
 import Footer from "@/components/common/Footer";
 
 export default function Home() {
