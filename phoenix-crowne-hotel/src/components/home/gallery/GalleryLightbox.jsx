@@ -1,20 +1,12 @@
 import LightboxControls from "./LightboxControls";
 
-type GalleryLightboxProps = {
-    images: string[];
-    activeIndex: number;
-    onClose: () => void;
-    onPrevious: () => void;
-    onNext: () => void;
-};
-
 export default function GalleryLightbox({
     images,
     activeIndex,
     onClose,
     onPrevious,
     onNext,
-}: GalleryLightboxProps) {
+}) {
     return (
         <div
             className="gallery_lightbox"

@@ -1,21 +1,10 @@
 import RoomItem from "./RoomItem";
 
-type Room = {
-    id: string;
-    image: string;
-    name: string;
-    alt: string;
-};
-
-type RoomListProps = {
-    rooms: Room[];
-    onChangeRoom: (index: number) => void;
-};
 
 export default function RoomList({
     rooms,
     onChangeRoom,
-}: RoomListProps) {
+}) {
     return (
         <div className="room_list">
             {rooms.map((room, index) => {

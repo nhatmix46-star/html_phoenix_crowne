@@ -1,14 +1,3 @@
-type RoomItemProps = {
-    id: string;
-    image: string;
-    name: string;
-    alt: string;
-    previousRoom: string;
-    nextRoom: string;
-    onPrevious: () => void;
-    onNext: () => void;
-};
-
 export default function RoomItem({
     id,
     image,
@@ -18,7 +7,7 @@ export default function RoomItem({
     nextRoom,
     onPrevious,
     onNext,
-}: RoomItemProps) {
+}) {
     return (
         <div className="room_item" id={id}>
             <img src={image} alt={alt} />

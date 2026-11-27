@@ -1,18 +1,10 @@
-type LightboxControlsProps = {
-    total: number;
-    activeIndex: number;
-    onClose: () => void;
-    onPrevious: () => void;
-    onNext: () => void;
-};
-
 export default function LightboxControls({
     total,
     activeIndex,
     onClose,
     onPrevious,
     onNext,
-}: LightboxControlsProps) {
+}) {
     return (
         <>
             <button

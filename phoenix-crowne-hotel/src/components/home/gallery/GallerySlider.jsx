@@ -1,26 +1,22 @@
-import type { RefObject } from "react";
 import GalleryImage from "./GalleryImage";
-
-type GallerySliderProps = {
-    images: string[];
-    onScroll: (direction: "left" | "right") => void;
-    viewportRef: RefObject<HTMLDivElement | null>;
-};
 
 export default function GallerySlider({
     images,
     onScroll,
     viewportRef,
-}: GallerySliderProps) {
+    trackRef,
+    firstItemRef,
+}) {
     return (
         <div className="gallery_slider">
             <div className="gallery_viewport" ref={viewportRef}>
-                <div className="gallery_track">
+                <div className="gallery_track" ref={trackRef}>
                     {images.map((image, index) => (
                         <GalleryImage
                             key={index}
                             image={image}
                             index={index}
+                            itemRef={index === 0 ? firstItemRef : null} // kiểm tra xem ảnh hiện tại có phải ảnh đầu tiên hay không , Nếu là ảnh đầu tiên thì gắn ref, nếu không thì không gắn ref.
                         />
                     ))}
                 </div>

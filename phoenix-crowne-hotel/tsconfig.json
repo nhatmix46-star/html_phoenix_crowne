@@ -4,7 +4,7 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": true,
+    "strict": false,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "src/components/home/dining/diningData.js", "src/components/home/dining/DiningItem.jsx", "src/components/home/dining/DiningList.jsx", "src/components/home/dining/Dining.jsx", "src/components/home/experiences/experiencesData.js", "src/components/home/experiences/ExperienceItem.jsx", "src/components/home/experiences/ExperienceList.jsx", "src/components/home/experiences/Experiences.jsx", "src/components/home/facilities/facilitiesData.js", "src/components/home/facilities/FacilityItem.jsx", "src/components/home/facilities/FacilityList.jsx", "src/components/home/facilities/Facilities.jsx", "src/components/home/gallery/galleryData.js", "src/components/home/gallery/GalleryImage.jsx", "src/components/home/gallery/GallerySlider.jsx", "src/components/home/gallery/GalleryLightbox.jsx", "src/components/home/gallery/LightboxControls.jsx", "src/components/home/gallery/Gallery.jsx", "src/components/home/hero/BookingField.jsx", "src/components/home/hero/BookingBar.jsx", "src/components/home/hero/Hero.jsx", "src/components/home/hero/HeroContent.jsx", "src/components/home/hero/StickyBookBar.jsx", "src/components/home/rooms/RoomCounter.jsx", "src/components/home/rooms/RoomItem.jsx", "src/components/home/rooms/RoomList.jsx", "src/components/home/rooms/roomsData.js", "src/components/home/rooms/RoomsSuites.jsx", "src/components/home/special-offers/OfferList.jsx", "src/components/home/special-offers/OfferItem.jsx", "src/components/home/special-offers/offersData.js", "src/components/home/special-offers/SpecialOffers.jsx"  ],
   "exclude": ["node_modules"]
 }

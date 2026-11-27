@@ -7,45 +7,44 @@ import GallerySlider from "./GallerySlider";
 import GalleryLightbox from "./GalleryLightbox";
 
 export default function Gallery() {
-    const galleryViewportRef = useRef<HTMLDivElement>(null);
+    const galleryViewportRef = useRef(null);
+    const galleryTrackRef = useRef(null);
+    const firstGalleryItemRef = useRef(null);
 
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
     const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
-    const scrollGallery = (direction: "left" | "right") => {
+    const scrollGallery = (direction) => {
         const viewport = galleryViewportRef.current;
+        const track = galleryTrackRef.current;
+        const firstItem = firstGalleryItemRef.current;
 
-        if (!viewport) return;
+        if (!viewport || !track || !firstItem) return;
 
-        const track = viewport.querySelector(".gallery_track");
-        const firstItem = track?.querySelector(".gallery_item");
-
-        if (!firstItem) return;
-
-        const itemWidth = firstItem.getBoundingClientRect().width;
-        const trackStyle = window.getComputedStyle(track!);
-        const gap = parseFloat(trackStyle.columnGap) || 0;
+        const itemWidth = firstItem.offsetWidth;
+        const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        const amount = itemWidth + gap;
 
         viewport.scrollBy({
-            left:
-                direction === "right"
-                    ? itemWidth + gap
-                    : -(itemWidth + gap),
+            left: direction === "right" ? amount : -amount,
             behavior: "smooth",
         });
     };
 
     const previousImage = () => {
-        setActiveGalleryIndex(
-            (current) =>
-                (current - 1 + galleryImages.length) % galleryImages.length
-        );
+        if (activeGalleryIndex === 0) {
+            setActiveGalleryIndex(galleryImages.length - 1);
+        } else {
+            setActiveGalleryIndex(activeGalleryIndex - 1);
+        }
     };
 
     const nextImage = () => {
-        setActiveGalleryIndex(
-            (current) => (current + 1) % galleryImages.length
-        );
+        if (activeGalleryIndex === galleryImages.length - 1) {
+            setActiveGalleryIndex(0);
+        } else {
+            setActiveGalleryIndex(activeGalleryIndex + 1);
+        }
     };
 
     return (
@@ -55,6 +54,8 @@ export default function Gallery() {
                     images={galleryImages}
                     onScroll={scrollGallery}
                     viewportRef={galleryViewportRef}
+                    trackRef={galleryTrackRef}
+                    firstItemRef={firstGalleryItemRef}
                 />
 
                 <button

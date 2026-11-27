@@ -13,7 +13,7 @@ export default function Dining() {
                     <div className="divider_line"></div>
                 </div>
 
-                <DiningList items={diningData} />
+                <DiningList items={diningData} /> 
             </div>
         </section>
     );

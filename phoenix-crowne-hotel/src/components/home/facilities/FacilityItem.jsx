@@ -1,12 +1,3 @@
-type FacilityItemProps = {
-    image: string;
-    alt: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    reverse: boolean;
-};
-
 export default function FacilityItem({
     image,
     alt,
@@ -14,7 +5,7 @@ export default function FacilityItem({
     subtitle,
     description,
     reverse,
-}: FacilityItemProps) {
+}) {
     return (
         <article
             className={`facility_item ${

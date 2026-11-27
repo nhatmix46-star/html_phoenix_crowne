@@ -1,10 +1,3 @@
-type DiningItemProps = {
-    image: string;
-    alt: string;
-    title: string;
-    subtitle: string;
-    description: string;
-};
 
 export default function DiningItem({
     image,
@@ -12,7 +5,7 @@ export default function DiningItem({
     title,
     subtitle,
     description,
-}: DiningItemProps) {
+}) {
     return (
         <div className="dining_item">
             <div className="media">

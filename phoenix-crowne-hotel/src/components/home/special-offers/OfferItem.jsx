@@ -1,13 +1,3 @@
-type OfferItemProps = {
-    image: string;
-    alt: string;
-    title: string;
-    titleExtra?: string;
-    description: string;
-    bookDate: string;
-    stayDate: string;
-};
-
 export default function OfferItem({
     image,
     alt,
@@ -16,7 +6,7 @@ export default function OfferItem({
     description,
     bookDate,
     stayDate,
-}: OfferItemProps) {
+}) {
     return (
         <article className="offer_item">
             <div className="offer_item_inner">

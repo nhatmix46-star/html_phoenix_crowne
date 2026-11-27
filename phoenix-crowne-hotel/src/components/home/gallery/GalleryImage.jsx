@@ -1,14 +1,10 @@
-type GalleryImageProps = {
-    image: string;
-    index: number;
-};
-
-export default function GalleryImage({
+export default function GalleryImage({ 
     image,
     index,
-}: GalleryImageProps) {
+    itemRef,
+}) {
     return (
-        <div className="gallery_item">
+        <div className="gallery_item" ref={itemRef}>
             <div className="media gallery_item_image">
                 <img
                     src={image}

@@ -1,18 +1,10 @@
-type BookingFieldProps = {
-    label: string;
-    id: string;
-    type: "date" | "select";
-    defaultValue: string;
-    options?: number[];
-};
-
 export default function BookingField({
     label,
     id,
     type,
     defaultValue,
     options = [],
-}: BookingFieldProps) {
+}) {
     return (
         <div className="booking_field">
             <label htmlFor={id}>{label}</label>
